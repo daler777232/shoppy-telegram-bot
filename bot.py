@@ -46,5 +46,14 @@ def webhook():
     return "OK"
 
 
+# Автоматическая регистрация Telegram Webhook
+if os.environ.get("RENDER_EXTERNAL_URL"):
+    requests.post(
+        f"{API}/setWebhook",
+        json={"url": os.environ["RENDER_EXTERNAL_URL"]},
+        timeout=15
+    )
+
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 10000)))
