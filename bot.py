@@ -1,3 +1,4 @@
+
 import os
 import requests
 from flask import Flask, request
@@ -24,7 +25,7 @@ def webhook():
 
         requests.post(f"{API}/sendMessage", json={
             "chat_id": chat_id,
-            "text": "Добро пожаловать в SHOPPY.UZ! 🛍\n\nВыберите нужный раздел:",
+            "text": "🛍 Добро пожаловать в SHOPPY!\n\nРады видеть вас!\n\nВыберите нужный раздел ниже, чтобы продолжить 👇",
             "reply_markup": {
                 "inline_keyboard": [
                     [
@@ -57,3 +58,4 @@ if os.environ.get("RENDER_EXTERNAL_URL"):
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 10000)))
+
